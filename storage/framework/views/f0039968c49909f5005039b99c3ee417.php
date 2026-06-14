@@ -71,7 +71,7 @@
                                 $bakatCode = $data['kriteria_bakat'] ?? null;
                                 $bakatText = $bakatCode ? ($bakatCategories[$bakatCode]->nama ?? $bakatCode) : '-';
                             ?>
-                            <span class="badge bg-warning text-dark"><?php echo e($bakatText); ?></span>
+                            <span class="badge bg-warning text-dark text-truncate" style="max-width:100%;display:inline-block;vertical-align:middle;" title="<?php echo e($bakatText); ?>"><?php echo e($bakatText); ?></span>
                         </div>
                     </div>
                     <div class="col-md-3">
@@ -246,6 +246,15 @@
         font-weight: bold;
     }
     
+    .text-truncate {
+        max-width: 12rem; /* limit width of badges */
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
     .vr {
         width: 2px;
         background-color: #dee2e6;
